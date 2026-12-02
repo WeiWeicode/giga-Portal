@@ -105,7 +105,7 @@ flowchart LR
 | 按鈕 | `button` | `portal.news.publish` | `v-can`;= 對應寫入 API 的權限 |
 
 - 權限代碼在 `portal-api` 的 OpenAPI `x-permissions` 宣告(含 `kind`、`parent`、`sort`),自動註冊寫入 BFF;前端路由與按鈕以同一代碼對應(PRD FR-3.4 由測試檢查)。
-- 前端完整權限清單見 PRD §6.5.1 與 `FRAMEWORK-PLAN.md` 附錄 A;新增代碼先在 PRD 登記,再改前端與 `deploy/gateway-rbac.yaml`(portal-api 上線後改 OpenAPI)。
+- 前端完整權限清單見 PRD §6.5.1 與 `archive/FRAMEWORK-PLAN.md` 附錄 A;新增代碼先在 PRD 登記,再改前端與 `deploy/gateway-rbac.yaml`(portal-api 上線後改 OpenAPI)。
 - 名稱、圖示、順序與頁面歸屬以 BFF 為準(`/api/auth/me` 的 `menus`,IT 在 GigaItApp「選單管理」維護),前端路由 meta 只是預設值(同 GigaItApp)。
 
 ## 5. 風格(主題)架構

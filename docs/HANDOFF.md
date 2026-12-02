@@ -7,7 +7,7 @@
 
 | 項目 | 狀態 | 說明 |
 | --- | --- | --- |
-| 前端框架(`frontend/`) | ✅ 測試區運作中 | 對齊 GigaItApp:Gateway 單一入口登入、兩層選單 + Tab、`v-can` 按鈕、應用切換、通知鈴鐺 / 公告對話框、前端監控(giga-observe 節點 `portal-web`);見 `docs/FRAMEWORK-PLAN.md` |
+| 前端框架(`frontend/`) | ✅ 測試區運作中 | 對齊 GigaItApp:Gateway 單一入口登入、兩層選單 + Tab、`v-can` 按鈕、應用切換、通知鈴鐺 / 公告對話框、前端監控(giga-observe 節點 `portal-web`);見 `docs/archive/FRAMEWORK-PLAN.md` |
 | 選單 / Tab 權限資料 | ✅ 測試區已登記 | `deploy/gateway-rbac.yaml`:大項 `portal.group.*` 7、menu 44、tab 76、按鈕 3;CI `rbac-test` 套用。舊代碼已由 `deploy/sql/2026-10-12-portal-menu-realign.sql` 整理(使用者 2026-10-12 執行) |
 | 角色 | ✅ | `employee`、`portal-approver`、`portal-manager`、`portal-esh-admin`、`portal-editor`、`it-app-user`;`it-admin`(GigaItApp yaml)可查看全部 menu + tab。**yaml 套用順序:Portal 先、GigaItApp 後** |
 | 首頁 | ✅ 框架 | 版面依 `old_PortalSolar/MainFormX.aspx` 兩欄卡片;「最新公告」為 BFF 通知中心真實資料,其餘卡片標示「待串接」 |
