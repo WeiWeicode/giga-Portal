@@ -17,13 +17,13 @@
 | 上位規範 | Gateway PRD **v0.7**(§7.2.1 子路徑、§8.2 登入、§8.3.1 指派規則、§8.3.2 UI 權限分類、§8.3.3 應用登記與切換、§8.7 管理 API)、DATABASE §3.2、FRONTEND-GUIDE v0.2(§7 登入與權限、§7.4 應用切換、§7.5 選單 / Tab / 按鈕)、BACKEND-GUIDE v0.4(§3.3 port 51271、§4 內部 Token、§6.1 `x-permissions`、§7.5 自動註冊);跨專案規則見 Gateway `AGENT.md` §10 |
 | 相關文件 | [ARCHITECTURE.md](ARCHITECTURE.md)、[API.md](API.md)、[UI-GUIDE.md](UI-GUIDE.md)、[PROJECT-MAP.md](PROJECT-MAP.md)、[Gherkin/](Gherkin/README.md)、[../AGENT.md](../AGENT.md) |
 | 相關專案 | `../giga-api-gateway-bff/`(登入、RBAC、路由)、`../GigaItApp/`(權限設定畫面;本案同時修改,見 §9) |
-| 狀態 | 草案:架構與權限模型已定(§1.2);**前端框架已上測試區並與 GigaItApp 對齊**(進度見 §11、`FRAMEWORK-PLAN.md`);下一階段 portal-api(`HANDOFF.md` §2);待決事項見 §12 |
+| 狀態 | 草案:架構與權限模型已定(§1.2);**前端框架已上測試區並與 GigaItApp 對齊**(進度見 §11、`archive/FRAMEWORK-PLAN.md`);下一階段 portal-api(`HANDOFF.md` §2);待決事項見 §12 |
 
 ### 1.1 修訂紀錄
 
 | 版本 | 日期 | 變更內容 |
 | --- | --- | --- |
-| v0.1.4 | 2026-10-12 | 框架對齊 GigaItApp(`FRAMEWORK-PLAN.md`):側欄大項改為 BFF 選單目錄 `portal.group.*`、名稱 / 排序 / 圖示以 BFF 為準;**每個 Tab 有權限代碼**;一頁一碼(§6.5.1 新增 10 個 menu 代碼);移除隱藏的 M1 頁(我的假期、出勤紀錄、行政資源維護)及其代碼;`it-admin` 可查看全部選單與 Tab;首頁加入通知鈴鐺與最新公告(BFF 通知中心) |
+| v0.1.4 | 2026-10-12 | 框架對齊 GigaItApp(`archive/FRAMEWORK-PLAN.md`):側欄大項改為 BFF 選單目錄 `portal.group.*`、名稱 / 排序 / 圖示以 BFF 為準;**每個 Tab 有權限代碼**;一頁一碼(§6.5.1 新增 10 個 menu 代碼);移除隱藏的 M1 頁(我的假期、出勤紀錄、行政資源維護)及其代碼;`it-admin` 可查看全部選單與 Tab;首頁加入通知鈴鐺與最新公告(BFF 通知中心) |
 | v0.1.3 | 2026-10-05 | 對齊 old_PortalSolar 後細分權限代碼(§6.5.1):薪資與個資分開、主管專區與 ESH 每頁加上 menu 權限與 `portal-manager` / `portal-esh-admin` 角色;新增待決 Q12–Q15 |
 | v0.1.2 | 2026-09-26 | M1 實作狀態:前端框架完成並發佈本機 Nginx(§11 進度);應用切換暫以 app 權限推導(Gateway G3 前);本機權限代碼暫存 `deploy/gateway-dev-rbac.yaml`;GigaItApp 已先加入應用切換(I3 部分);Q9 依 D1 標為已決定 |
 | v0.1.1 | 2026-09-26 | Q1(職位以**職級**為主)、Q2(部門**含下層**,部門樹由 BPM 同步)、Q4(`portal-api` 51271)、Q7(Gateway 本機帳號為緊急帳號)定案;Gateway 規格改版 v0.7(G1–G4、G7 已寫入規格);GigaItApp 改用單一入口後以使用者身分直接呼叫 BFF 管理 API,不再需要服務帳號;建立 AGENT.md 與 docs 文件組 |
@@ -176,7 +176,7 @@ flowchart LR
 
 ### 6.5 選單功能(第一版範圍)
 
-> **2026-10-12 起以 §6.5.1 與 `FRAMEWORK-PLAN.md` 附錄 A 為準**;下表為 v0.1 初版範圍,保留作為需求來源。
+> **2026-10-12 起以 §6.5.1 與 `archive/FRAMEWORK-PLAN.md` 附錄 A 為準**;下表為 v0.1 初版範圍,保留作為需求來源。
 
 兩層選單(群組 → 功能 → Tab);權限代碼為暫定,實作前向 IT 登記(FRONTEND-GUIDE §7.2):
 
@@ -200,7 +200,7 @@ flowchart LR
 
 #### 6.5.1 權限代碼(v0.1.4,對齊 GigaItApp)
 
-前端依 `old_PortalSolar` 分為 7 個群組;每個功能頁都必須有 menu 權限(**主管專區、ESH 不可無權限開放**,避免舊系統「只隱藏選單、後端不設防」的問題)。代碼登記於 `deploy/gateway-rbac.yaml`,portal-api 上線後改由 `x-permissions` 宣告;完整清單(group 7、menu 44、tab 76)見 `FRAMEWORK-PLAN.md` 附錄 A。
+前端依 `old_PortalSolar` 分為 7 個群組;每個功能頁都必須有 menu 權限(**主管專區、ESH 不可無權限開放**,避免舊系統「只隱藏選單、後端不設防」的問題)。代碼登記於 `deploy/gateway-rbac.yaml`,portal-api 上線後改由 `x-permissions` 宣告;完整清單(group 7、menu 44、tab 76)見 `archive/FRAMEWORK-PLAN.md` 附錄 A。
 
 - **大項**:`portal.group.{home,personal,approval,resources,news,manager,esh}`(kind group);名稱、圖示、順序與頁面歸屬由 IT 在 GigaItApp「選單管理」調整。
 - **一頁一碼**:每個功能頁有自己的 menu 代碼(多頁共用一碼時,選單管理無法個別改名或授權)。
@@ -356,7 +356,7 @@ flowchart LR
 | --- | --- |
 | M1 | 前端框架完成並發佈到 Nginx(測試區)(`deploy/docker-compose.yml` 的 `spa-portal`):登入 / 註冊 / 忘記密碼頁、兩層選單與 Tab、權限過濾、403 / 無權限頁、應用切換、玻璃 / 扁平 × 明亮 / 黑暗。**暫時做法**:應用清單依 `*.app.access` 推導(待 G3);本機權限代碼暫存 `deploy/gateway-dev-rbac.yaml`(待 G2 與 portal-api)。註冊、忘記 / 重設密碼頁待 Gateway 實作 `/api/auth/register`、`/password/forgot`、`/password/reset` |
 | M3 | **2026-10-02 GigaItApp 實作 I1–I4**(單一入口、`it.*` 權限登記 BFF、應用層守衛、應用權限樹 × 角色 / 指派規則 / 試算),本機經測試區 Gateway 驗證;G5:`itapp-api` 上游與 `/api/it/*` 路由已登記(草稿),待 CI 部署後發佈,Nginx `/it/api/` 直通過渡期保留 |
-| 框架對齊 | **2026-10-12 完成並通過測試區驗收**(`FRAMEWORK-PLAN.md` P1–P4):web-kit 改 npm Registry;選單目錄 / 名稱以 BFF 為準;Tab 權限;一頁一碼;`it-admin` 可查看入口網;通知鈴鐺、公告對話框與首頁最新公告(`/ws/notify?app=portal`) |
+| 框架對齊 | **2026-10-12 完成並通過測試區驗收**(`archive/FRAMEWORK-PLAN.md` P1–P4):web-kit 改 npm Registry;選單目錄 / 名稱以 BFF 為準;Tab 權限;一頁一碼;`it-admin` 可查看入口網;通知鈴鐺、公告對話框與首頁最新公告(`/ws/notify?app=portal`) |
 | 其他 | 未開始 |
 
 不在第一版:LINE 綁定、通知中心設定、常用功能自訂排序(v0.2)、表單與同仁搜尋(Q8)。
