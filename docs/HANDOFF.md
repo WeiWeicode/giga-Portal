@@ -1,7 +1,22 @@
 # giga-Portal 交接(HANDOFF)
 
 > 新的工作階段(人或 AI)接手時先讀這份,再讀 `AGENT.md`、`docs/PROJECT-MAP.md`。時程以 NexusPlan 甘特圖為準,本文件只記狀態。
-> **最後更新:2026-10-12**(框架對齊 GigaItApp 完成並通過測試區驗收;下一階段:規劃 portal-api)
+> **最後更新:2026-12-18**(**停止實作**:員工入口網改架在其他平台,由其他工程師負責;見 §0)。2026-10-12:框架對齊 GigaItApp 完成並通過測試區驗收。
+
+## 0. 2026-12-18 停止實作
+
+需求方 2026-12-18 決定:GigaNexus 改以內部資安、資訊為主要開發方向,**員工入口網不繼續在本 repo 實作**,改架在其他平台,由其他工程師負責。甘特圖 W5 已標為暫停。
+
+| 項目 | 停止時的狀態 |
+| --- | --- |
+| 前端框架、`/login` 單一登入頁 | 測試區運作中,維持現況;Gateway 其他應用的登入仍經本專案的 `/login`,移除或替換前要先確認新平台的登入頁 |
+| portal-api | P0、P1(P1-1 ~ P1-3)、P2-1 測試區驗收並在 `develop`;容器 `giganexus-portal-portal-api-1` 照常運作 |
+| P2-2a ~ P7 | 程式在工作分支 `feature/portal-p2-2a-onboarding`、`-p2-2b-qa`、`-p3-home`、`-p4-approval`、`-p5-manager`、`-p6-esh`、`-p7-services`(2026-10-22 ~ 10-23),**未合併、未審查、未部署**;待確認事項在各分支的 `docs/CONFIRM-NEEDED.md`;決議 D-21 ~ D-29 在 `docs/feature-plan` 分支 |
+| 正式區 | 未設定 deploy-prod,不再規劃;正式區 `gw_www` 的入口網仍是舊版 PortalSolar |
+| 測試資料 | `giganexus_gw_test` 的 schema `portal` 與舊庫複本 `src_*` 仍在;是否清除由需求方決定 |
+
+- 新平台的工程師需要參考時:舊系統行為規格在工作區 `../old_PortalSolar/docs/behavior`(As-Is Gherkin),本 repo 的 `docs/PRD.md`、`docs/PORTAL-API-PLAN.md`(資料來源、決議 D-1 ~ D-20)、`docs/DATABASE-MAP.md`(舊庫對照)可直接沿用。
+- 要再動本 repo(修錯、移除測試區容器、處理工作分支)前先問需求方。
 
 ## 1. 目前狀態
 

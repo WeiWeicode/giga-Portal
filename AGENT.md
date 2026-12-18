@@ -4,6 +4,7 @@
 > 通用準則(先思考、簡單優先、外科手術式修改、目標導向、失敗要明確說)同 `../giga-api-gateway-bff/AGENT.md` §1–§6;本文件列出本專案的部分。
 > 本專案與 Gateway、GigaItApp 等專案放在**同一層目錄**、彼此相依;跨專案規則(相對路徑、用 BFF 路由表找 API、跨 repo 修改)見 `../giga-api-gateway-bff/AGENT.md` **§10 多專案工作區**。
 > Gateway 的規格(`../giga-api-gateway-bff/docs/`)是上位規範;本文件與之不一致時,**先指出差異,不要自行決定以哪一邊為準**。
+> **2026-12-18 起停止實作**:需求方決定員工入口網改架在其他平台,由其他工程師負責;GigaNexus 改以內部資安、資訊為主要開發方向。本 repo 測試區維持現況(前端框架、`/login` 單一登入頁、portal-api P0~P2-1),**不再新增功能、不合併 P2-2a~P7 工作分支、不規劃正式區**;要再動本 repo 前先問需求方。現況見 `docs/HANDOFF.md`。
 
 ---
 
@@ -125,7 +126,7 @@ Claude 把搜尋、審查、資安檢查、除錯、測試、重構交給子代�
 | 權限 | **Gateway BFF 是唯一來源**:應用 / 選單 / Tab / 按鈕權限依角色、部門(含下層)、職級(職稱選配)由 BFF 計算,**由 GigaItApp 設定**(Gateway PRD §8.3.1–§8.3.3);按鈕權限代碼 = 其呼叫的 API 權限代碼 |
 | 開發專案名稱 | `giga-Portal`(`backend/package.json` 的 `gateway.project`,自動註冊時寫入 `x-gateway.project`) |
 | 風格 | 淺綠 / 科技綠(綠能:太陽能、儲能);使用者可切換**玻璃 / 扁平**與**明亮 / 黑暗**(PRD §6.6、UI-GUIDE) |
-| 狀態 | **前端框架完成(2026-10-12 測試區驗收)**:對齊 GigaItApp 的登入、選單目錄、Tab / 按鈕權限、通知、前端監控(`docs/archive/FRAMEWORK-PLAN.md`);各頁 Tab 內容為 mock;`backend/`(portal-api)為下一階段;**接手先讀 `docs/HANDOFF.md`**,需求見 `docs/PRD.md` |
+| 狀態 | **2026-12-18 起停止實作**(改架在其他平台,由其他工程師負責)。停止時:前端框架完成(2026-10-12 測試區驗收,對齊 GigaItApp 的登入、選單目錄、Tab / 按鈕權限、通知、前端監控,`docs/archive/FRAMEWORK-PLAN.md`);portal-api P0、P1、P2-1 測試區驗收,P2-2a~P7 程式留在工作分支 `feature/portal-p2-2a-onboarding` ~ `feature/portal-p7-services`(未合併、未審查);各頁其餘 Tab 為 mock。**接手先讀 `docs/HANDOFF.md`**,需求見 `docs/PRD.md` |
 | 目錄 | `frontend/`(Vue 3 + Vite,已建立)、`deploy/`(`spa-portal` 發佈、Gateway 權限設定 `gateway-rbac.yaml`)、`docs/`;`backend/`(portal-api,Fastify)自 M4 建立;各目錄職責見 `docs/PROJECT-MAP.md` |
 
 ### 0.1 工作區與相依
